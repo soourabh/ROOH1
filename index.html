@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROOH KITCHEN — Pure Veg Food Truck | Menu & Catering</title>
+    <meta name="description" content="Street-fresh vegetarian bowls, wraps, chaats & party-perfect catering. See the menu, book catering, find today's stop.">
+    <meta property="og:title" content="ROOH KITCHEN — Pure Veg Food Truck | Menu & Catering">
+    <meta property="og:description" content="Street-fresh vegetarian bowls, wraps, chaats & party-perfect catering.">
+    <meta property="og:type" content="website">
+    <style>
+        :root {
+            --brand: #FF8A00;
+            --brand-2: #26C6A5;
+            --ink: #1C1F27;
+            --bg: #FAFAF9;
+            --card: #FFFFFF;
+            --accent: #9B2D30;
+            --parallax-offset: 0px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        .skip-link {
+            position: absolute; top: -40px; left: 0; background: var(--brand);
+            color: white; padding: 8px 16px; z-index: 100; border-radius: 0 0 8px 0;
+        }
+        .skip-link:focus { top: 0; }
+
+        /* Top Bar */
+        .top-bar {
+            background: linear-gradient(135deg, var(--brand), var(--accent));
+            color: white; text-align: center; padding: 12px 20px; font-size: 14px;
+            position: relative; transition: all 0.3s ease;
+        }
+        .top-bar.hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+        .top-bar-close {
+            position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+            background: rgba(255,255,255,0.2); border-radius: 50%; width: 24px; height: 24px;
+            display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; transition: background 0.2s;
+        }
+        .top-bar-close:hover { background: rgba(255,255,255,0.3); }
+
+        /* Header */
+        header {
+            background: var(--card); box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+            position: sticky; top: 0; z-index: 50; transition: all 0.3s ease;
+        }
+        header.scrolled { backdrop-filter: blur(10px); background: rgba(255,255,255,0.95); }
+
+        nav {
+            max-width: 1400px; margin: 0 auto; padding: 16px 20px;
+            display: flex; align-items: center; justify-content: space-between; gap: 20px;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 700; color: var(--ink); }
+        .logo svg { width: 32px; height: 32px; }
+
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { font-weight: 500; transition: color 0.2s; font-size: 15px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--brand); }
+
+        .nav-cta { display: flex; gap: 12px; }
+
+        .btn {
+            padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 14px; transition: all 0.2s;
+            display: inline-flex; align-items: center; gap: 8px; min-height: 44px; justify-content: center;
+        }
+        .btn-primary { background: var(--brand); color: white; }
+        .btn-primary:hover { background: #e67a00; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255,138,0,0.3); }
+        .btn-secondary { background: var(--brand-2); color: white; }
+        .btn-secondary:hover { background: #20a88c; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(38,198,165,0.3); }
+        .btn-outline { border: 2px solid var(--brand); color: var(--brand); background: transparent; }
+        .btn-outline:hover { background: var(--brand); color: white; }
+
+        .mobile-menu-toggle { display: none; width: 44px; height: 44px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+        .mobile-menu-toggle span { width: 24px; height: 2px; background: var(--ink); transition: all 0.3s; }
+
+        /* Hero */
+        .hero {position: relative; min-height: 90vh;display: flex;align-items: center;justify-content: center;text-align: center;overflow: hidden;background:
+            linear-gradient(135deg, rgba(255,138,0,0.10), rgba(38,198,165,0.10)),url("pic.png") center / cover no-repeat;}
+
+        .hero-bg { position: absolute; inset: 0; z-index: 0; }
+        .hero-bg-layer { position: absolute; opacity: 0.1; }
+        .hero-bg-layer:nth-child(1) { top: 10%; left: 5%; transform: translateY(var(--parallax-offset)); }
+        .hero-bg-layer:nth-child(2) { bottom: 15%; right: 10%; transform: translateY(calc(var(--parallax-offset) * 0.5)); }
+        @media (prefers-reduced-motion: reduce) { .hero-bg-layer { transform: none !important; } }
+
+        .hero-content { position: relative; z-index: 1; max-width: 900px; padding: 40px 20px; }
+        .hero h1 {
+            font-size: clamp(42px, 8vw, 72px); font-weight: 800; margin-bottom: 20px; line-height: 1.1;
+            background: linear-gradient(135deg, var(--brand), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero-subhead { font-size: clamp(20px, 3vw, 28px); color: var(--ink); margin-bottom: 40px; opacity: 0.9; }
+
+        .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+        .hero-cta .btn { padding: 16px 32px; font-size: 16px; }
+
+        .hero-badges { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .badge {
+            background: var(--card); padding: 10px 20px; border-radius: 24px; font-size: 14px; font-weight: 600;
+            display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .badge svg { width: 18px; height: 18px; }
+
+        /* Container */
+        .container { max-width: 1400px; margin: 0 auto; padding: 80px 20px; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: clamp(32px, 5vw, 48px); font-weight: 700; margin-bottom: 16px; }
+        .section-header p { font-size: 18px; color: var(--ink); opacity: 0.8; max-width: 600px; margin: 0 auto; }
+
+        /* Filter Chips */
+        .filter-chips {
+            display: flex; gap: 12px; margin-bottom: 40px; overflow-x: auto; padding-bottom: 8px;
+            scrollbar-width: thin; justify-content: center; flex-wrap: wrap;
+        }
+        .filter-chip {
+            padding: 10px 24px; border-radius: 24px; background: var(--card); border: 2px solid transparent;
+            font-weight: 600; font-size: 14px; white-space: nowrap; transition: all 0.2s; min-height: 44px; display: flex; align-items: center;
+        }
+        .filter-chip:hover { border-color: var(--brand); transform: translateY(-2px); }
+        .filter-chip.active { background: var(--brand); color: white; border-color: var(--brand); }
+
+        /* Gallery Grid */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+        .dish-card {
+            background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transition: all 0.3s; cursor: pointer;
+        }
+        .dish-card:hover { transform: translateY(-8px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); }
+        .dish-card.hidden { display: none; }
+        .dish-card img { width: 100%; height: 220px; object-fit: cover; background: linear-gradient(135deg, #f5f5f5, #e5e5e5); }
+        .dish-card-content { padding: 20px; }
+        .dish-card-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px; }
+        .dish-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+        .dish-price { font-size: 20px; font-weight: 700; color: var(--brand); white-space: nowrap; }
+        .dish-desc { font-size: 14px; color: var(--ink); opacity: 0.8; margin-bottom: 12px; }
+        .dish-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .icon-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 4px 8px; border-radius: 12px; background: var(--bg); }
+        .spicy-level { display: flex; gap: 2px; }
+        .tag-badge { background: var(--brand-2); color: white; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+
+        /* Menu Section */
+        .menu-categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .menu-category { scroll-margin-top: 100px; }
+        .menu-category h3 { font-size: 24px; font-weight: 700; margin-bottom: 20px; color: var(--brand); display: flex; align-items: center; gap: 12px; }
+        .menu-item { padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px; }
+        .menu-item h4 { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .menu-item-price { font-weight: 700; color: var(--brand); }
+
+        /* Catering Packages */
+        .catering-packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 60px; }
+        .package-card { background: var(--card); border-radius: 16px; padding: 32px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); transition: all 0.3s; }
+        .package-card:hover { transform: translateY(-8px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); }
+        .package-card h3 { font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+        .package-price { font-size: 32px; font-weight: 800; color: var(--brand); margin-bottom: 8px; }
+        .package-price span { font-size: 14px; font-weight: 500; color: var(--ink); opacity: 0.6; }
+        .package-guests { font-size: 14px; color: var(--ink); opacity: 0.8; margin-bottom: 20px; }
+        .package-includes h4, .package-addons h4 { font-size: 14px; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .package-includes ul, .package-addons ul { list-style: none; margin-bottom: 20px; }
+        .package-includes li, .package-addons li { padding: 8px 0; display: flex; align-items: center; gap: 8px; font-size: 14px; }
+        .package-includes li::before { content: '✓'; color: var(--brand-2); font-weight: 700; }
+        .package-addons li::before { content: '+'; color: var(--accent); font-weight: 700; }
+        .package-notes { font-size: 13px; color: var(--ink); opacity: 0.7; font-style: italic; margin-bottom: 20px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.05); }
+        .package-card .btn { width: 100%; }
+
+        /* Why ROOH */
+        .why-rooh { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; }
+        .feature-card { text-align: center; padding: 32px 24px; background: var(--card); border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+        .feature-icon { width: 64px; height: 64px; margin: 0 auto 20px; background: linear-gradient(135deg, var(--brand), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .feature-icon svg { width: 32px; height: 32px; fill: white; }
+        .feature-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+        .feature-card p { font-size: 14px; opacity: 0.8; }
+
+        /* About */
+        .about-content { max-width: 800px; margin: 0 auto; text-align: center; }
+        .about-content p { font-size: 18px; line-height: 1.8; margin-bottom: 24px; }
+        .team-photo { width: 100%; max-width: 600px; height: 400px; margin: 40px auto 0; border-radius: 16px; overflow: hidden; }
+
+        /* Social Proof */
+        .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 60px; }
+        .testimonial-card { background: var(--card); padding: 32px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+        .stars { color: #FFB800; font-size: 20px; margin-bottom: 16px; }
+        .testimonial-text { font-size: 15px; line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+        .testimonial-author { font-weight: 600; font-size: 14px; }
+
+        .instagram-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+        /* New: actual image styling for Instagram grid */
+        .instagram-strip img {
+            width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+            border-radius: 12px; transition: transform 0.3s; cursor: pointer;
+        }
+        .instagram-strip img:hover { transform: translateY(-8px); }
+
+        /* Contact Panel */
+        .contact-panel {
+            background: linear-gradient(135deg, var(--brand), var(--accent));
+            color: white; padding: 60px 40px; border-radius: 24px; text-align: center; margin-bottom: 40px;
+        }
+        .contact-panel h2 { font-size: 36px; font-weight: 700; margin-bottom: 16px; }
+        .contact-panel p { font-size: 18px; margin-bottom: 32px; opacity: 0.95; }
+        .contact-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .contact-buttons .btn { background: white; color: var(--brand); padding: 16px 32px; }
+        .contact-buttons .btn:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+        /* Footer */
+        footer { background: var(--ink); color: white; padding: 40px 20px 20px; }
+        .footer-content {
+            max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px; margin-bottom: 32px;
+        }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a:hover { color: var(--brand); }
+        .footer-bottom { text-align: center; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 14px; opacity: 0.8; }
+
+        /* Modal */
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--card); border-radius: 24px; max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
+        .modal-close { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; background: var(--ink); color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 24px; z-index: 1; }
+        .modal-image { width: 100%; height: 300px; object-fit: cover; background: linear-gradient(135deg, #f5f5f5, #e5e5e5); }
+        .modal-body { padding: 40px; }
+        .modal-body h2 { font-size: 32px; font-weight: 700; margin-bottom: 16px; }
+        .modal-body .dish-meta { margin-bottom: 24px; }
+        .modal-body p { font-size: 16px; line-height: 1.8; margin-bottom: 24px; }
+        .modal-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        /* Form */
+        .catering-form { background: var(--card); padding: 40px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); max-width: 600px; margin: 0 auto; }
+        .catering-form h3 { font-size: 28px; font-weight: 700; margin-bottom: 24px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 12px 16px; border: 2px solid rgba(0,0,0,0.1); border-radius: 8px; font-family: inherit; font-size: 15px; transition: border-color 0.2s; min-height: 44px;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--brand); }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: white; padding: 16px 24px; border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 101; transform: translateY(100px); opacity: 0; transition: all 0.3s;
+        }
+        .toast.active { transform: translateY(0); opacity: 1; }
+
+        /* Mobile Bottom Bar */
+        .mobile-bottom-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); box-shadow: 0 -4px 16px rgba(0,0,0,0.1); z-index: 40; padding: 12px; gap: 8px; }
+        .mobile-bottom-bar .btn { flex: 1; padding: 12px; font-size: 13px; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-links { display: none; }
+            .mobile-menu-toggle { display: flex; }
+            .find-us-content { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 60px 20px; }
+            .nav-cta { display: none; }
+            .mobile-bottom-bar { display: flex; }
+            .hero-cta { flex-direction: column; }
+            .hero-cta .btn { width: 100%; }
+            .form-row { grid-template-columns: 1fr; }
+            .contact-buttons { flex-direction: column; }
+            .contact-buttons .btn { width: 100%; }
+            .modal-body { padding: 24px; }
+            .catering-form { padding: 24px; }
+        }
+
+        /* Focus Styles */
+        *:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; }
+    </style>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <a href="#home" class="logo">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#26C6A5"/>
+                </svg>
+                ROOH KITCHEN
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#catering" class="nav-link">Catering</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="tel:+919999999999" class="btn btn-primary" aria-label="Call now">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                    </svg>
+                    Call Now
+                </a>
+                <a href="https://wa.me/919999999999" class="btn btn-secondary" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    WhatsApp
+                </a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- Hero -->
+        <section id="home" class="hero">
+            <div class="hero-bg" aria-hidden="true">
+                <svg class="hero-bg-layer" width="200" height="200" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                    <circle cx="100" cy="100" r="80" fill="#FF8A00" opacity="0.3"/>
+                    <path d="M100 40 L120 90 L170 90 L130 120 L150 170 L100 140 L50 170 L70 120 L30 90 L80 90 Z" fill="#26C6A5"/>
+                </svg>
+                <svg class="hero-bg-layer" width="180" height="180" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                    <circle cx="90" cy="90" r="70" fill="#9B2D30" opacity="0.2"/>
+                    <rect x="40" y="40" width="100" height="100" rx="20" fill="#FF8A00" opacity="0.3"/>
+                </svg>
+            </div>
+            <div class="hero-content">
+                <h1>Pure Veg. Big Flavor.</h1>
+                <p class="hero-subhead">Street-fresh bowls, wraps, chaats & more.</p>
+                <div class="hero-cta">
+                    <a href="#menu" class="btn btn-primary">View Menu</a>
+                    <a href="#catering" class="btn btn-outline">Book Catering</a>
+                </div>
+                <div class="hero-badges">
+                    <span class="badge" aria-label="100% Vegetarian">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" stroke="#26C6A5"/>
+                            <circle cx="12" cy="12" r="3" fill="#26C6A5"/>
+                        </svg>
+                        100% Vegetarian
+                    </span>
+                    <span class="badge" aria-label="Jain-friendly options">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" fill="none" stroke-width="2"/>
+                        </svg>
+                        Jain-Friendly Options
+                    </span>
+                    <span class="badge" aria-label="Made fresh daily">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        Made Fresh Daily
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signature Dishes Gallery -->
+        <section id="gallery" class="container">
+            <div class="section-header">
+                <h2>Signature Dishes</h2>
+                <p>Our most-loved creations, crafted fresh every day</p>
+            </div>
+            <div class="filter-chips" role="tablist">
+                <button class="filter-chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+                <button class="filter-chip" data-filter="Bowls" role="tab">Bowls</button>
+                <button class="filter-chip" data-filter="Wraps" role="tab">Wraps</button>
+                <button class="filter-chip" data-filter="Chaat" role="tab">Chaat</button>
+                <button class="filter-chip" data-filter="Sides" role="tab">Sides</button>
+                <button class="filter-chip" data-filter="Desserts" role="tab">Desserts</button>
+                <button class="filter-chip" data-filter="Drinks" role="tab">Drinks</button>
+            </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </section>
+
+        <!-- Main Menu -->
+        <section id="menu" class="container">
+            <div class="section-header">
+                <h2>Full Menu</h2>
+                <p>Every dish made with love, always 100% vegetarian</p>
+            </div>
+            <div class="menu-categories" id="menuCategories"></div>
+        </section>
+
+        <!-- Catering -->
+        <section id="catering" class="container">
+            <div class="section-header">
+                <h2>Catering Packages</h2>
+                <p>From birthday 'chaat parties' to corporate lunches, we tailor pure-veg menus your guests will actually remember.</p>
+            </div>
+            <div class="catering-packages" id="cateringPackages"></div>
+        </section>
+
+        <!-- Why ROOH -->
+        <section id="why" class="container">
+            <div class="section-header">
+                <h2>Why ROOH Kitchen?</h2>
+            </div>
+            <div class="why-rooh">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <h3>100% Vegetarian Kitchen</h3>
+                    <p>No meat, no eggs, just pure vegetarian goodness. Perfect for everyone who values plant-based eating.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                    </div>
+                    <h3>Fresh, Local Produce</h3>
+                    <p>We source ingredients from local farmers and markets daily, ensuring peak freshness and flavor.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/>
+                        </svg>
+                    </div>
+                    <h3>Hygiene First</h3>
+                    <p>FSSAI certified kitchen with strict cleanliness protocols. Your health and safety are our top priority.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                        </svg>
+                    </div>
+                    <h3>Eco Packaging</h3>
+                    <p>Biodegradable containers, paper straws, and reusable cutlery options. Delicious food, zero guilt.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="container">
+            <div class="section-header">
+                <h2>Our Story</h2>
+            </div>
+            <div class="about-content">
+                <p>We're a small crew serving honest, soul-warming vegetarian street food. We believe flavor can be bold without meat.</p>
+                <p>Started in 2023 with just a cart and a dream, ROOH KITCHEN has become Delhi's favorite destination for pure vegetarian street food. Every recipe is crafted with love, every ingredient chosen with care, and every meal served with a smile.</p>
+                <div class="team-photo">
+                    <img src="https://images.pexels.com/photos/30120987/pexels-photo-30120987.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1200" alt="ROOH Kitchen crew prepping food in a professional kitchen" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof -->
+        <section id="testimonials" class="container">
+            <div class="section-header">
+                <h2>What People Say</h2>
+            </div>
+            <div class="testimonials">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Best paneer tikka wrap I've ever had! The flavors are incredible and you can tell everything is made fresh. Will definitely be back!"</p>
+                    <p class="testimonial-author">— Priya S.</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Ordered catering for our office party and everyone loved it. The chaat counter was a huge hit. Professional service and amazing food!"</p>
+                    <p class="testimonial-author">— Rahul M.</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Finally, a food truck that understands Jain dietary requirements! The Buddha bowl is my go-to lunch. Thank you ROOH Kitchen!"</p>
+                    <p class="testimonial-author">— Anjali K.</p>
+                </div>
+            </div>
+            <div class="section-header">
+                <h2>Follow Us @roohkitchen</h2>
+            </div>
+            <!-- Real Instagram-style images -->
+            <div class="instagram-strip">
+                <img src="https://images.pexels.com/photos/29173095/pexels-photo-29173095.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=800" alt="Paneer tikka rolls with mint chutney">
+                <img src="https://images.pexels.com/photos/16171917/pexels-photo-16171917.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=800" alt="Aloo chaat bowl with sev and pomegranate">
+                <img src="https://images.pexels.com/photos/6978234/pexels-photo-6978234.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=800" alt="Buddha bowl with veggies and quinoa">
+                <img src="https://images.pexels.com/photos/24407387/pexels-photo-24407387.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=800" alt="Grilled corn with masala and lime">
+                <img src="https://images.pexels.com/photos/7449105/pexels-photo-7449105.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=800" alt="Gulab jamun dessert">
+                <img src="https://images.pexels.com/photos/14509267/pexels-photo-14509267.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=800" alt="Mango lassi in glasses">
+            </div>
+        </section>
+
+        <!-- Contact Panel -->
+        <section id="contact" class="container">
+            <div class="contact-panel">
+                <h2>Let's Talk Food!</h2>
+                <p>Have questions? Want to book catering? We're just a call or message away.</p>
+                <div class="contact-buttons">
+                    <a href="tel:+919999999999" class="btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                        </svg>
+                        Call +91 99999 99999
+                    </a>
+                    <a href="https://wa.me/919999999999" class="btn" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        WhatsApp Us
+                    </a>
+                    <a href="mailto:orders@roohkitchen.example" class="btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        Email Us
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3 style="margin-bottom: 16px;">ROOH KITCHEN</h3>
+                <p style="opacity: 0.8;">Pure Veg. Big Flavor.<br>Street-fresh happiness.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 16px;">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#catering">Catering</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#find-us">Find Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 16px;">Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Menu PDF</a></li>
+                    <li><a href="#">Allergen Info</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 16px;">Connect</h4>
+                <ul class="footer-links">
+                    <li><a href="https://instagram.com/roohkitchen" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="https://facebook.com/roohkitchen" target="_blank" rel="noopener">Facebook</a></li>
+                    <li><a href="tel:+919999999999">+91 99999 99999</a></li>
+                    <li><a href="mailto:orders@roohkitchen.example">orders@roohkitchen.example</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Made with ❤ at ROOH KITCHEN — Pure Veg, Always. © 2025 All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Bar -->
+    <div class="mobile-bottom-bar">
+        <a href="#menu" class="btn btn-primary">Menu</a>
+        <a href="#catering" class="btn btn-secondary">Catering</a>
+        <a href="tel:+919999999999" class="btn btn-outline">Call</a>
+    </div>
+
+    <!-- Dish Modal -->
+    <div class="modal" id="dishModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+            <img class="modal-image" id="modalImage" alt="">
+            <div class="modal-body">
+                <h2 id="modalTitle"></h2>
+                <div class="dish-meta" id="modalMeta"></div>
+                <p id="modalDesc"></p>
+                <div id="modalAllergens"></div>
+                <div class="modal-actions">
+                    <a href="tel:+919999999999" class="btn btn-primary">Call to Order</a>
+                    <a href="https://wa.me/919999999999" class="btn btn-secondary" target="_blank" rel="noopener">WhatsApp Order</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FoodEstablishment",
+        "name": "ROOH KITCHEN",
+        "description": "Pure vegetarian food truck serving street-fresh bowls, wraps, chaats and catering services",
+        "servesCuisine": "Vegetarian",
+        "telephone": "+919999999999",
+        "areaServed": "Delhi, India",
+        "hasMenu": {
+            "@type": "Menu",
+            "hasMenuSection": [
+                {
+                    "@type": "MenuSection",
+                    "name": "Bowls",
+                    "hasMenuItem": [
+                        {"@type": "MenuItem", "name": "Rooh Buddha Bowl"},
+                        {"@type": "MenuItem", "name": "Tadka Dal Rice Bowl"}
+                    ]
+                },
+                {
+                    "@type": "MenuSection",
+                    "name": "Wraps",
+                    "hasMenuItem": [
+                        {"@type": "MenuItem", "name": "Paneer Tikka Wrap"},
+                        {"@type": "MenuItem", "name": "Achaari Aloo Wrap"}
+                    ]
+                }
+            ]
+        }
+    }
+    </script>
+
+    <script>
+        // Data with REAL images
+        const DISHES = [
+            {
+                id:'paneer-wrap',
+                name:'Paneer Tikka Wrap',
+                price:179,
+                cat:'Wraps',
+                spicy:2,
+                allergens:['dairy'],
+                tags:['chef'],
+                img:'https://images.pexels.com/photos/29173095/pexels-photo-29173095.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1200',
+                desc:'Tandoor-grilled paneer with mint chutney and crisp salad wrapped in soft roti.',
+                ingredients:'Paneer, mint chutney, onions, bell peppers, roti'
+            },
+            {
+                id:'chaat-bowl',
+                name:'Aloo Chaat Bowl',
+                price:149,
+                cat:'Chaat',
+                spicy:1,
+                allergens:['nuts'],
+                tags:['bestseller'],
+                img:'https://images.pexels.com/photos/16171917/pexels-photo-16171917.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1200',
+                desc:'Tangy, crunchy, sweet and spicy potatoes in a bowl of joy.',
+                ingredients:'Potatoes, tamarind chutney, yogurt, sev, pomegranate'
+            },
+            {
+                id:'buddha-bowl',
+                name:'Rooh Buddha Bowl',
+                price:229,
+                cat:'Bowls',
+                spicy:1,
+                allergens:[],
+                tags:['new'],
+                img:'https://images.pexels.com/photos/6978234/pexels-photo-6978234.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1200',
+                desc:'Quinoa, roasted vegetables, chickpeas, and tahini dressing.',
+                ingredients:'Quinoa, roasted veggies, chickpeas, tahini, mixed greens'
+            },
+            {
+                id:'tandoori-corn',
+                name:'Tandoori Corn',
+                price:99,
+                cat:'Sides',
+                spicy:1,
+                allergens:[],
+                tags:[],
+                img:'https://images.pexels.com/photos/24407387/pexels-photo-24407387.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1200',
+                desc:'Charred corn on the cob with spice rub and fresh lime.',
+                ingredients:'Corn, tandoori masala, lime, butter'
+            },
+            {
+                id:'gulab',
+                name:'Mini Gulab Jamun',
+                price:119,
+                cat:'Desserts',
+                spicy:0,
+                allergens:['dairy'],
+                tags:[],
+                img:'https://images.pexels.com/photos/7449105/pexels-photo-7449105.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1200',
+                desc:'Warm, syrupy mini gulab jamuns to end on a sweet note.',
+                ingredients:'Milk solids, sugar syrup, cardamom, rose water'
+            },
+            {
+                id:'mango-lassi',
+                name:'Mango Lassi',
+                price:129,
+                cat:'Drinks',
+                spicy:0,
+                allergens:['dairy'],
+                tags:[],
+                img:'https://images.pexels.com/photos/14509267/pexels-photo-14509267.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1200',
+                desc:'Alphonso mango blended with fresh curd, smooth and cool.',
+                ingredients:'Alphonso mango, yogurt, sugar, cardamom'
+            }
+        ];
+
+        const MENU = {
+            'Bowls': [
+                {name: 'Rooh Buddha Bowl', price: 229, spicy: 1},
+                {name: 'Tadka Dal Rice Bowl', price: 199, spicy: 2},
+                {name: 'Kadai Paneer Bowl', price: 219, spicy: 2}
+            ],
+            'Wraps': [
+                {name: 'Paneer Tikka Wrap', price: 179, spicy: 2},
+                {name: 'Achaari Aloo Wrap', price: 159, spicy: 1},
+                {name: 'Tandoori Veggie Wrap', price: 169, spicy: 1}
+            ],
+            'Chaat': [
+                {name: 'Aloo Chaat Bowl', price: 149, spicy: 1},
+                {name: 'Papdi Chaat', price: 139, spicy: 1},
+                {name: 'Dahi Puri', price: 129, spicy: 0}
+            ],
+            'Grill': [
+                {name: 'Tandoori Corn', price: 99, spicy: 1},
+                {name: 'Paneer Tikka Skewers', price: 189, spicy: 2},
+                {name: 'Veg Seekh', price: 169, spicy: 2}
+            ],
+            'Sides': [
+                {name: 'Masala Fries', price: 89, spicy: 1},
+                {name: 'Mint Quinoa', price: 79, spicy: 0},
+                {name: 'Pickled Slaw', price: 69, spicy: 0}
+            ],
+            'Desserts': [
+                {name: 'Mini Gulab Jamun', price: 119, spicy: 0},
+                {name: 'Kesar Phirni', price: 129, spicy: 0},
+                {name: 'Dark Choco Bites', price: 139, spicy: 0}
+            ],
+            'Drinks': [
+                {name: 'Mango Lassi', price: 129, spicy: 0},
+                {name: 'Masala Lemonade', price: 99, spicy: 0},
+                {name: 'Tender Coconut Water', price: 89, spicy: 0}
+            ]
+        };
+
+        const CATERING_PACKAGES = [
+            {id:'street-feast', name:'Street Feast', pricePerHead:349, guests:'25–40', includes:['2 Mains','2 Sides','1 Dessert','Beverage'], addons:['Live Chaat Counter','Extra Dessert','Return Gifts'], notes:'Jain-friendly customization available.'},
+            {id:'chaat-party', name:'Chaat Party', pricePerHead:299, guests:'30–60', includes:['3 Chaats','1 Dessert','Beverage'], addons:['Mocktail Bar','Photo Booth'], notes:'Perfect for birthdays & society events.'},
+            {id:'corporate-lunch', name:'Corporate Lunch', pricePerHead:399, guests:'20–200', includes:['1 Bowl','1 Wrap','Salad','Beverage'], addons:['Hot Case Setup','Cutlery'], notes:'GST invoice available.'},
+            {id:'festive-thali', name:'Festive Thali', pricePerHead:449, guests:'30–120', includes:['2 Curries','Bread/Rice','Sweet','Beverage'], addons:['Live Tandoor','Decor'], notes:'Ideal for Diwali & weddings.'}
+        ];
+
+        // SVG Icons
+        const icons = {
+            vegDot: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#26C6A5" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#26C6A5"/></svg>',
+            chilli: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5-9h10v2H7z"/></svg>',
+            nut: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>',
+            dairy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 2v20h18V2H3zm16 18H5V4h14v16z"/></svg>'
+        };
+
+        // Render Gallery
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = DISHES.map(dish => `
+                <article class="dish-card" data-category="${dish.cat}" onclick="openDishModal('${dish.id}')">
+                    <img src="${dish.img}" alt="${dish.name} (pure vegetarian)" loading="lazy">
+                    <div class="dish-card-content">
+                        <div class="dish-card-header">
+                            <div>
+                                <h3>${dish.name}</h3>
+                                ${dish.tags.length ? `<span class="tag-badge">${dish.tags[0]}</span>` : ''}
+                            </div>
+                            <span class="dish-price">₹${dish.price}</span>
+                        </div>
+                        <p class="dish-desc">${dish.desc}</p>
+                        <div class="dish-meta">
+                            ${icons.vegDot}
+                            ${dish.spicy > 0 ? `<span class="spicy-level">${icons.chilli.repeat(dish.spicy)}</span>` : ''}
+                            ${dish.allergens.includes('nuts') ? `<span class="icon-badge">${icons.nut} Nuts</span>` : ''}
+                            ${dish.allergens.includes('dairy') ? `<span class="icon-badge">${icons.dairy} Dairy</span>` : ''}
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Render Menu
+        function renderMenu() {
+            const container = document.getElementById('menuCategories');
+            container.innerHTML = Object.entries(MENU).map(([category, items]) => `
+                <div class="menu-category" id="menu-${category.toLowerCase()}">
+                    <h3>${icons.vegDot} ${category}</h3>
+                    ${items.map(item => `
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h4>
+                                    ${item.name}
+                                    ${item.spicy > 0 ? `<span style="color: #FF0000;">${'🌶'.repeat(item.spicy)}</span>` : ''}
+                                </h4>
+                                <span class="menu-item-price">₹${item.price}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        // Render Catering Packages (adds CTA button -> Contact)
+        function renderCatering() {
+            const container = document.getElementById('cateringPackages');
+            container.innerHTML = CATERING_PACKAGES.map(pkg => `
+                <div class="package-card">
+                    <h3>${pkg.name}</h3>
+                    <div class="package-price">₹${pkg.pricePerHead} <span>/person</span></div>
+                    <p class="package-guests">For ${pkg.guests} guests</p>
+                    <div class="package-includes">
+                        <h4>Includes</h4>
+                        <ul>
+                            ${pkg.includes.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="package-addons">
+                        <h4>Add-ons</h4>
+                        <ul>
+                            ${pkg.addons.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <p class="package-notes">${pkg.notes}</p>
+                    <a class="btn btn-primary" href="#contact">Request Catering</a>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGallery();
+            renderMenu();
+            renderCatering();
+
+            // Filter functionality
+            const filterChips = document.querySelectorAll('.filter-chip');
+            filterChips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    filterChips.forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    const filter = chip.dataset.filter;
+                    const cards = document.querySelectorAll('.dish-card');
+                    cards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // Sticky header
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) header.classList.add('scrolled');
+                else header.classList.remove('scrolled');
+            });
+
+            // Parallax effect
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!prefersReducedMotion) {
+                window.addEventListener('scroll', () => {
+                    const scrolled = window.scrollY;
+                    document.documentElement.style.setProperty('--parallax-offset', `${scrolled * 0.3}px`);
+                }, { passive: true });
+            }
+
+            // Smooth scroll for nav links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href !== '#' && href.length > 1) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            // Active nav link highlight
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section[id]');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (window.scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+                });
+            });
+
+            // Catering form (guarded if absent)
+            const form = document.getElementById('cateringForm');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const formData = new FormData(form);
+                    const data = Object.fromEntries(formData);
+                    const subject = encodeURIComponent('Catering Inquiry from ' + data.name);
+                    const body = encodeURIComponent(
+`Name: ${data.name}
+Phone: ${data.phone}
+Email: ${data.email}
+Event Type: ${data.eventType}
+Date: ${data.eventDate}
+Guests: ${data.guests}
+Budget: ${data.budget ? '₹' + data.budget : 'Not specified'}
+Special Requirements: ${data.notes || 'None'}`
+                    );
+                    window.location.href = `mailto:orders@roohkitchen.example?subject=${subject}&body=${body}`;
+                    showToast('Thank you! We\'ll contact you shortly. Check your email client.');
+                    form.reset();
+                });
+            }
+        });
+
+        // Modal functions
+        function openDishModal(dishId) {
+            const dish = DISHES.find(d => d.id === dishId);
+            if (!dish) return;
+            document.getElementById('modalTitle').textContent = dish.name;
+            document.getElementById('modalImage').src = dish.img;
+            document.getElementById('modalImage').alt = `${dish.name} (pure vegetarian)`;
+            document.getElementById('modalDesc').textContent = dish.desc;
+            document.getElementById('modalMeta').innerHTML = `
+                ${icons.vegDot}
+                <span class="dish-price">₹${dish.price}</span>
+                ${dish.spicy > 0 ? `<span class="spicy-level">${icons.chilli.repeat(dish.spicy)}</span>` : ''}
+            `;
+            document.getElementById('modalAllergens').innerHTML = dish.allergens.length
+                ? `<p style="margin-top: 16px;"><strong>Contains:</strong> ${dish.allergens.join(', ')}</p>`
+                : '';
+            const modal = document.getElementById('dishModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            const focusableElements = modal.querySelectorAll('button, a');
+            focusableElements[0].focus();
+        }
+        function closeModal() {
+            const modal = document.getElementById('dishModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('dishModal').addEventListener('click', (e) => {
+            if (e.target.id === 'dishModal') closeModal();
+        });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 4000);
+        }
+
+        // Close top bar (if present)
+        function closeTopBar() {
+            const bar = document.getElementById('topBar');
+            if (bar) bar.classList.add('hidden');
+        }
+
+        // Rotating location (example)
+        const locations = [
+            'Connaught Place Market',
+            'Saket Select City Walk',
+            'Khan Market',
+            'Hauz Khas Village',
+            'Cyber Hub, Gurugram'
+        ];
+        let currentLocationIndex = 0;
+        setInterval(() => {
+            currentLocationIndex = (currentLocationIndex + 1) % locations.length;
+            const el = document.getElementById('currentLocation');
+            if (el) {
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    el.textContent = locations[currentLocationIndex];
+                    el.style.opacity = '1';
+                }, 300);
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
